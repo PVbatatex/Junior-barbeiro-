@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: barbearia-junior
+    runtime: node
+    plan: starter
+    buildCommand: echo "sem build"
+    startCommand: npm start
+    envVars:
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: DB_PATH
+        value: /var/data/barbearia.db
+    disk:
+      name: dados
+      mountPath: /var/data
+      sizeGB: 1
